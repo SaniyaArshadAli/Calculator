@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engagement Invitation</title>
+<meta name="claude:search" content="A phone-first engagement invitation in English and Urdu. Guests open olive doors, read the Bismillah and duas, scratch a heart to reveal the Gregorian and Hijri date, see a countdown, add it to their calendar and open the venue map. Olive, cream, gold and pastel pink design.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#5b6337;--olive-deep:#3d4326;--gold:#b08d47;--gold-light:#e6cf94;--cream:#f8f2e4;--pink:#f0cfd2;--ink:#3b3a2b}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--cream);color:var(--ink);font:500 1.18rem/1.6 "Cormorant Garamond",Georgia,serif;text-align:center}
+body.locked{overflow:hidden}
+main{max-width:30rem;margin:0 auto;overflow:hidden}
+section{padding:3rem 1.5rem}
+h2,.script{font-family:"Pinyon Script",cursive;font-weight:400;font-size:2.6rem;line-height:1.3;color:var(--olive-deep)}
+h2{margin-bottom:1.25rem}
+[lang=ur] body{font:400 1.05rem/2.3 "Noto Nastaliq Urdu",serif}
+[lang=ur] h2,[lang=ur] .script{font-family:"Noto Nastaliq Urdu",serif;font-size:1.8rem;line-height:2.1}
+.arabic{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;line-height:2.1;color:var(--olive-deep)}
+.btn{display:inline-block;font:inherit;font-weight:600;line-height:1.6;color:var(--cream);background:var(--olive);border:1px solid var(--gold);border-radius:2rem;padding:.55rem 1.4rem;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+#lang{position:fixed;top:.75rem;right:.75rem;z-index:11;font-size:.95rem;padding:.2rem .9rem}
+#music{position:fixed;right:.75rem;bottom:.75rem;z-index:6;font-size:.95rem}
+#cover{position:fixed;inset:0;z-index:10;border:0;background:none;cursor:pointer;width:100%;font:inherit;color:var(--cream)}
+.door{position:absolute;top:0;bottom:0;width:50%;background:var(--olive);transition:transform 1.6s cubic-bezier(.7,0,.25,1)}
+.door::after{content:"";position:absolute;inset:14px;border:1px solid var(--gold)}
+.door.l{left:0;box-shadow:inset -18px 0 30px -20px #000}
+.door.l::after{border-right:0}
+.door.r{right:0;box-shadow:inset 18px 0 30px -20px #000}
+.door.r::after{border-left:0}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9rem;height:9rem;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--gold) 65%,#80642c);box-shadow:0 8px 24px #0008,inset 0 0 0 9px #ffffff26;color:var(--olive-deep);font:2.3rem "Pinyon Script",cursive;direction:ltr;transition:opacity .4s,transform .6s}
+.cover-title.script{color:var(--gold-light)}
+.cover-title{position:absolute;left:1rem;right:1rem;top:17%;font-size:2.2rem}
+.hint{position:absolute;left:0;right:0;bottom:13%}
+.opened .door.l{transform:translateX(-101%)}
+.opened .door.r{transform:translateX(101%)}
+.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(1.3)}
+.opened .hint,.opened .cover-title{opacity:0}
+</style>
+<button class="btn" id="lang" type="button"></button>
+<button id="cover" type="button">
+  <span class="door l"></span><span class="door r"></span>
+  <span class="cover-title script" data-t="title"></span>
+  <span class="seal" id="seal"></span>
+  <span class="hint" data-t="tap"></span>
+</button>
+
+<main id="content" inert>
+
+<style>
+.hero{padding:3.5rem 1.25rem 1.5rem}
+.arch{position:relative;border:1px solid var(--gold);border-radius:15rem 15rem 1rem 1rem;padding:5rem 1rem 8rem;background:linear-gradient(var(--pink),var(--cream) 55%)}
+.arch::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:inherit;opacity:.6;pointer-events:none}
+.rings{width:5rem;margin:0 auto .75rem;fill:none;stroke:var(--gold);stroke-width:3.5}
+.bloom{position:absolute;width:9rem;bottom:-1.25rem;pointer-events:none}
+.bloom.a{left:-1.25rem}
+.bloom.b{right:-1.25rem;transform:scaleX(-1)}
+.bismillah{font-size:clamp(1.5rem,7vw,2rem);margin-bottom:1.5rem}
+.names{font-size:clamp(2.5rem,11.5vw,3.4rem);margin:.75rem 0}
+[lang=ur] .names{font-size:clamp(1.8rem,8vw,2.4rem)}
+.names span{display:block}
+.names .amp{font:500 .6em/1.6 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+[lang=ur] .names .amp{font-family:"Noto Nastaliq Urdu",serif}
+.guest{margin-bottom:1.5rem;color:var(--olive);font-weight:600;overflow-wrap:anywhere}
+</style>
+<section class="hero">
+  <div class="arch">
+    <svg class="rings" viewBox="0 0 120 80" aria-hidden="true"><circle cx="45" cy="48" r="26"/><circle cx="75" cy="48" r="26"/><path d="M75 8l9 9-9 10-9-10z"/></svg>
+    <p class="arabic bismillah" lang="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+    <p class="guest" id="guest" hidden></p>
+    <p data-t="blessing"></p>
+    <p id="hosts" hidden></p>
+    <h1 class="script names"><span id="nameA"></span><span class="amp" data-t="and"></span><span id="nameB"></span></h1>
+    <p data-t="invite"></p>
+    <svg class="bloom a" viewBox="0 0 120 120" aria-hidden="true"></svg>
+    <svg class="bloom b" viewBox="0 0 120 120" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<style>
+.verse .arabic{font-size:1.55rem;margin-bottom:.75rem}
+.ref{display:block;font-size:.85em;opacity:.75}
+</style>
+<section class="verse">
+  <p class="arabic" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+  <p data-t="v3021"></p><span class="ref" data-t="r3021"></span>
+</section>
+
+<style>
+.reveal{background:var(--pink)}
+.heart{position:relative;width:260px;height:240px;margin:0 auto 1.25rem;clip-path:path("M130 232C40 170 6 126 6 78C6 38 36 10 72 10C98 10 119 24 130 46C141 24 162 10 188 10C224 10 254 38 254 78C254 126 220 170 130 232Z");background:var(--cream)}
+.heart div{position:absolute;inset:34px 16px 46px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--olive-deep);font-weight:600;line-height:1.35}
+#dayText,#yearText{font-size:1.15rem}
+#dateText{font-size:1.9rem;line-height:1.3;white-space:nowrap}
+#hijriText{font-size:.9rem;white-space:pre-line;margin-top:.5rem;padding-top:.4rem;border-top:1px solid var(--gold)}
+[lang=ur] .heart div{line-height:1.9}
+[lang=ur] #dayText,[lang=ur] #yearText{font-size:.95rem}
+[lang=ur] #dateText{font-size:1.5rem;line-height:2}
+.heart canvas{position:absolute;inset:0;touch-action:none;cursor:grab}
+.petal{position:fixed;top:-12px;left:0;width:10px;height:14px;border-radius:80% 0 80% 0;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(30px,105vh) rotate(540deg)}}
+</style>
+<section class="reveal">
+  <h2 data-t="scratch"></h2>
+  <div class="heart">
+    <div aria-live="polite"><p id="dayText"></p><p id="dateText"></p><p id="yearText"></p><p id="hijriText"></p></div>
+    <canvas id="scratch" width="260" height="240" aria-hidden="true"></canvas>
+  </div>
+  <button class="btn" id="revealBtn" type="button" data-t="show"></button>
+</section>
+
+<style>
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.5rem}
+.clock div{border:1px solid var(--gold);border-radius:3rem 3rem .5rem .5rem;padding:.9rem 0 .5rem;font-size:.95rem}
+.clock b{display:block;font-size:2rem;line-height:1.4;color:var(--olive);font-variant-numeric:tabular-nums}
+</style>
+<section>
+  <h2 data-t="counting"></h2>
+  <div class="clock" id="clock">
+    <div><b data-u="d">--</b><span data-t="d"></span></div><div><b data-u="h">--</b><span data-t="h"></span></div>
+    <div><b data-u="m">--</b><span data-t="m"></span></div><div><b data-u="s">--</b><span data-t="s"></span></div>
+  </div>
+  <p id="clockNote" data-t="begun" hidden></p>
+  <a class="btn" id="calLink" target="_blank" rel="noopener" data-t="calendar"></a>
+</section>
+
+<style>
+.venue{background:var(--olive-deep);color:var(--cream)}
+.venue h2{color:var(--gold-light)}
+.venue .name{font-size:1.6rem;color:var(--gold-light)}
+.venue .btn{margin-top:1.5rem;background:var(--pink);color:var(--olive-deep)}
+</style>
+<section class="venue">
+  <h2 data-t="venueTitle"></h2>
+  <p class="name" id="venue"></p>
+  <p id="address"></p>
+  <p id="time"></p>
+  <a class="btn" id="mapLink" target="_blank" rel="noopener" data-t="map"></a>
+</section>
+
+<style>
+.dua{border:1px solid var(--gold);border-radius:8rem 8rem .75rem .75rem;padding:2.75rem 1.25rem 1.5rem;margin-bottom:1.25rem}
+.dua .arabic{font-size:1.5rem;margin-bottom:.75rem}
+</style>
+<section>
+  <h2 data-t="duas"></h2>
+  <div class="dua">
+    <p class="arabic" lang="ar">بَارَكَ اللهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+    <p data-t="vBaraka"></p><span class="ref" data-t="rBaraka"></span>
+  </div>
+  <div class="dua">
+    <p class="arabic" lang="ar">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p>
+    <p data-t="v2574"></p><span class="ref" data-t="r2574"></span>
+  </div>
+</section>
+
+<section style="padding-bottom:6rem">
+  <p class="script" data-t="closing"></p>
+</section>
+</main>
+<button class="btn" id="music" type="button" aria-pressed="false" hidden></button>
+
+<script>
+'use strict';
+
+// Everything a host edits. Text is kept per language so names are never machine-transliterated.
+const CONFIG = {
+  dateTime: '2026-12-26T19:30:00+05:30',
+  durationHours: 3,   // only used for the calendar entry
+  mapUrl: '',         // optional override; otherwise built from venue + address
+  musicSrc: 'music.mp3', // a vocals-only recording beside this page; the button stays hidden until it loads
+  en: {
+    nameA: 'Saniya Arshad Ali',
+    nameB: 'Rayan Hamid Mohiuddin',
+    hosts: '',        // e.g. parents' names; hidden while blank
+    hijri: '16 Rajab-ul-Murajjab\n1448 AH',  // set by hand: moon sighting differs from computed calendars
+    venue: 'Imperia Banquet',
+    address: 'Fortuna Commercial Centre, 2nd/3rd Floor, Pillar No. 175, Upperpally, Hyderabad 500048'
+  },
+  ur: {
+    nameA: 'ثانیہ ارشد علی',
+    nameB: 'ریان حامد محی الدین',
+    hosts: '',
+    hijri: '16 رجب المرجب 1448ھ',
+    venue: 'امپیریا بینکویٹ',
+    address: 'فارچونا کمرشل سینٹر، دوسری/تیسری منزل، پلر نمبر 175، اپر پلی، حیدرآباد 500048'
+  }
+};
+
+const TEXT = {
+  en: {
+    toggle: 'اردو', title: 'Engagement Invitation', tap: 'Tap to open', to: 'To,',
+    blessing: 'By the grace and blessings of Allah', and: '&',
+    invite: 'request the pleasure of your company and your duas at their engagement',
+    scratch: 'Scratch to reveal', show: 'Show the date', counting: 'Counting down',
+    d: 'days', h: 'hours', m: 'minutes', s: 'seconds', begun: 'The celebration has begun.',
+    calendar: 'Add to calendar', venueTitle: 'The venue', map: 'Open in Google Maps', duas: 'Duas for the couple',
+    closing: 'Insha Allah, we look forward to seeing you', play: 'Play music', pause: 'Pause music',
+    v3021: 'Among His signs is that He created for you spouses from among yourselves, so that you may find peace in them, and He placed love and mercy between you.',
+    r3021: 'Quran 30:21',
+    vBaraka: 'May Allah bless you, send His blessings upon you, and join you both in goodness.',
+    rBaraka: 'Sunan Abi Dawud 2130',
+    v2574: 'Our Lord, grant us joy and comfort in our spouses and children, and make us an example for the God-conscious.',
+    r2574: 'Quran 25:74'
+  },
+  ur: {
+    toggle: 'English', title: 'دعوت نامہ منگنی', tap: 'کھولنے کے لیے چھوئیں', to: 'بخدمت',
+    blessing: 'اللہ تعالیٰ کے فضل و کرم سے', and: 'اور',
+    invite: 'کی منگنی کی مبارک تقریب میں آپ کو شرکت اور دعاؤں کی دعوت دی جاتی ہے',
+    scratch: 'تاریخ کے لیے کھرچیں', show: 'تاریخ دکھائیں', counting: 'باقی وقت',
+    d: 'دن', h: 'گھنٹے', m: 'منٹ', s: 'سیکنڈ', begun: 'تقریب کا آغاز ہو چکا ہے۔',
+    calendar: 'کیلنڈر میں محفوظ کریں', venueTitle: 'مقامِ تقریب', map: 'گوگل میپس میں کھولیں', duas: 'دعائیں',
+    closing: 'ان شاء اللہ، آپ کی آمد کے منتظر', play: 'آواز چلائیں', pause: 'آواز بند کریں',
+    v3021: 'اور اس کی نشانیوں میں سے ہے کہ اس نے تمہارے لیے تمہی میں سے جوڑے بنائے تاکہ تم ان سے سکون پاؤ، اور تمہارے درمیان محبت اور رحمت رکھ دی۔',
+    r3021: 'سورۃ الروم 30:21',
+    vBaraka: 'اللہ تمہیں برکت دے، تم پر برکت نازل فرمائے اور تم دونوں کو خیر پر جمع رکھے۔',
+    rBaraka: 'سنن ابی داؤد 2130',
+    v2574: 'اے ہمارے رب! ہمیں ہمارے شریکِ حیات اور اولاد سے آنکھوں کی ٹھنڈک عطا فرما اور ہمیں پرہیزگاروں کا امام بنا۔',
+    r2574: 'سورۃ الفرقان 25:74'
+  }
+};
+
+const $ = id => document.getElementById(id);
+const clean = v => (typeof v === 'string' ? v.trim() : '');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const eventStart = new Date(clean(CONFIG.dateTime));
+const hasDate = !Number.isNaN(eventStart.getTime());
+let lang = 'en';
+let isPlaying = false;
+
+const t = key => TEXT[lang][key] || TEXT.en[key] || '';
+
+// Guests abroad must see the venue's date and time, not their own.
+const formatIST = options =>
+  new Intl.DateTimeFormat(lang === 'ur' ? 'ur-PK' : 'en-IN', { timeZone: 'Asia/Kolkata', ...options }).format(eventStart);
+
+// Urdu locale output mixes Latin "PM IST" into right-to-left text, so the phrase is composed by hand.
+function formatTime() {
+  if (lang !== 'ur') return `${formatIST({ hour: 'numeric', minute: '2-digit', hour12: true })} IST`;
+  const [hour, minute] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })
+    .format(eventStart).split(':').map(Number);
+  const period = hour < 12 ? 'صبح' : hour < 16 ? 'دوپہر' : hour < 20 ? 'شام' : 'رات';
+  return `${period} ${hour % 12 || 12}:${String(minute).padStart(2, '0')} بجے`;
+}
+
+function setOptional(id, value) {
+  $(id).textContent = value;
+  $(id).hidden = !value;
+}
+
+function renderDetails() {
+  const data = CONFIG[lang];
+  ['nameA', 'nameB', 'venue', 'address'].forEach(k => { $(k).textContent = clean(data[k]); });
+  setOptional('hosts', clean(data.hosts));
+  $('hijriText').textContent = clean(data.hijri);
+  // Separate lines because one long date string wraps unevenly inside the heart's curve.
+  [['dayText', { weekday: 'long' }], ['dateText', { day: 'numeric', month: 'long' }], ['yearText', { year: 'numeric' }]]
+    .forEach(([id, options]) => { $(id).textContent = hasDate ? formatIST(options) : ''; });
+  $('time').textContent = hasDate ? formatTime() : '';
+}
+
+// The "To," line of a printed card: share the link as ?to=Name to greet each family.
+function renderGuest() {
+  const name = clean(new URLSearchParams(location.search).get('to')).slice(0, 60);
+  setOptional('guest', name && `${t('to')} ${name}`);
+}
+
+function renderMusicLabel() {
+  $('music').textContent = t(isPlaying ? 'pause' : 'play');
+  $('music').setAttribute('aria-pressed', String(isPlaying));
+}
+
+function applyLanguage(next) {
+  lang = TEXT[next] ? next : 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $('lang').textContent = t('toggle');
+  renderDetails();
+  renderGuest();
+  renderMusicLabel();
+}
+
+function setupLanguage() {
+  let saved = 'en';
+  // Storage throws in some private and embedded views; the toggle must still work there.
+  try { saved = localStorage.getItem('invite-lang') || 'en'; } catch { /* keep default */ }
+  applyLanguage(saved);
+  $('lang').addEventListener('click', () => {
+    applyLanguage(lang === 'en' ? 'ur' : 'en');
+    try { localStorage.setItem('invite-lang', lang); } catch { /* preference is optional */ }
+  });
+}
+
+function setupLinks() {
+  const { venue, address } = CONFIG.en;
+  const place = [venue, address].map(clean).filter(Boolean).join(', ');
+  const map = clean(CONFIG.mapUrl) || (place && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`);
+  // Rejecting other schemes stops a pasted 'javascript:' string from becoming a live link.
+  if (/^https:\/\//i.test(map)) $('mapLink').href = map;
+  else $('mapLink').hidden = true;
+
+  if (!hasDate) { $('calLink').hidden = true; return; }
+  const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const end = new Date(eventStart.getTime() + (CONFIG.durationHours || 3) * 3600000);
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `Engagement of ${CONFIG.en.nameA} & ${CONFIG.en.nameB}`,
+    dates: `${stamp(eventStart)}/${stamp(end)}`,
+    location: place
+  });
+  $('calLink').href = `https://calendar.google.com/calendar/render?${params}`;
+}
+
+function startCountdown() {
+  if (!hasDate) return;
+  const cells = Object.fromEntries([...document.querySelectorAll('[data-u]')].map(el => [el.dataset.u, el]));
+  let timer;
+  const tick = () => {
+    const s = Math.max(0, Math.floor((eventStart - Date.now()) / 1000));
+    if (s === 0) {
+      $('clock').hidden = true;
+      $('calLink').hidden = true;
+      $('clockNote').hidden = false;
+      clearInterval(timer);
+      return;
+    }
+    cells.d.textContent = Math.floor(s / 86400);
+    cells.h.textContent = Math.floor(s / 3600) % 24;
+    cells.m.textContent = Math.floor(s / 60) % 60;
+    cells.s.textContent = s % 60;
+  };
+  timer = setInterval(tick, 1000);
+  tick();
+}
+
+function drawBlooms() {
+  const flower = (x, y, r, fill) =>
+    [0, 72, 144, 216, 288].map(a => `<ellipse cx="${x}" cy="${y - r * .65}" rx="${r * .48}" ry="${r * .7}" fill="${fill}" stroke="#b08d47" stroke-width=".6" transform="rotate(${a} ${x} ${y})"/>`).join('') +
+    `<circle cx="${x}" cy="${y}" r="${r * .26}" fill="#b08d47"/>`;
+  const leaf = (x, y, a) => `<path d="M${x} ${y}q12-10 28 0q-16 10-28 0z" fill="#5b6337" transform="rotate(${a} ${x} ${y})"/>`;
+  const art = [[36, 92, -100], [40, 88, -55], [44, 94, -5], [34, 96, -140], [40, 100, 25]].map(p => leaf(...p)).join('') +
+    flower(32, 90, 20, '#f0cfd2') + flower(62, 102, 13, '#fbe6e6') + flower(20, 58, 11, '#fbe6e6');
+  document.querySelectorAll('.bloom').forEach(svg => { svg.innerHTML = art; });
+}
+
+function petals() {
+  if (calm) return;
+  for (let i = 0; i < 36; i++) {
+    const p = document.createElement('i');
+    p.className = 'petal';
+    p.style.left = `${Math.random() * 100}vw`;
+    p.style.background = ['#f0cfd2', '#e6cf94', '#8c9460'][i % 3];
+    p.style.animationDuration = `${2.5 + Math.random() * 2}s`;
+    p.style.animationDelay = `${Math.random()}s`;
+    p.addEventListener('animationend', () => p.remove());
+    document.body.append(p);
+  }
+}
+
+function setupScratch() {
+  const canvas = $('scratch');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  let done = false;
+  const reveal = () => {
+    if (done) return;
+    done = true;
+    canvas.hidden = true;
+    $('revealBtn').hidden = true;
+    petals();
+  };
+  $('revealBtn').addEventListener('click', reveal);
+  // Without a 2D context the date must still be readable.
+  if (!ctx) { reveal(); return; }
+
+  const foil = ctx.createLinearGradient(0, 0, 260, 240);
+  [[0, '#80642c'], [.35, '#e6cf94'], [.6, '#b08d47'], [1, '#e6cf94']].forEach(([o, c]) => foil.addColorStop(o, c));
+  ctx.fillStyle = foil;
+  ctx.fillRect(0, 0, 260, 240);
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.lineWidth = 34;
+  ctx.lineCap = 'round';
+
+  let last = null;
+  const point = e => {
+    const r = canvas.getBoundingClientRect();
+    return [(e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height];
+  };
+  const scratchTo = p => {
+    ctx.beginPath();
+    ctx.moveTo(...(last || p));
+    ctx.lineTo(...p);
+    ctx.stroke();
+    last = p;
+  };
+  // Only the central block is sampled: the corners are clipped by the heart and can never be touched.
+  const mostlyCleared = () => {
+    const { data } = ctx.getImageData(50, 50, 160, 100);
+    let clear = 0, total = 0;
+    for (let i = 3; i < data.length; i += 64) { total++; if (data[i] === 0) clear++; }
+    return clear / total > .55;
+  };
+  const end = () => { if (last && mostlyCleared()) reveal(); last = null; };
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); scratchTo(point(e)); });
+  canvas.addEventListener('pointermove', e => { if (last) scratchTo(point(e)); });
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+}
+
+function setupMusic() {
+  const button = $('music');
+  const src = clean(CONFIG.musicSrc);
+  if (!src) return () => {};
+  const player = new Audio();
+  player.loop = true;
+  player.preload = 'metadata';
+  // A missing file must not leave guests with a button that does nothing.
+  player.addEventListener('loadedmetadata', () => { button.hidden = false; });
+  player.addEventListener('error', () => { button.hidden = true; });
+  player.src = src;
+
+  const show = on => { isPlaying = on; renderMusicLabel(); };
+  const play = async () => {
+    try {
+      await player.play();
+      show(true);
+    } catch {
+      show(false);
+    }
+  };
+  const pause = () => { player.pause(); show(false); };
+
+  button.addEventListener('click', () => (isPlaying ? pause() : play()));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && isPlaying) pause(); });
+  return play;
+}
+
+function setupCover(onOpen) {
+  const cover = $('cover');
+  cover.addEventListener('click', () => {
+    onOpen(); // audio must start inside the tap or mobile browsers block it
+    cover.classList.add('opened');
+    cover.disabled = true;
+    document.body.classList.remove('locked');
+    $('content').inert = false;
+    setTimeout(() => cover.remove(), calm ? 0 : 1700);
+  }, { once: true });
+}
+
+setupLanguage();
+const names = [CONFIG.en.nameA, CONFIG.en.nameB].map(clean);
+$('seal').textContent = names.every(Boolean) ? names.map(n => [...n][0]).join(' & ') : '♥';
+setupLinks();
+drawBlooms();
+startCountdown();
+setupScratch();
+setupCover(setupMusic());
+</script>
+</body>
+</html>
