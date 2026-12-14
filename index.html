@@ -193,6 +193,12 @@ h2{margin-bottom:1.25rem}
   <p class="script" data-t="closing"></p>
 </section>
 </main>
+<style>
+#scrollHint{position:fixed;left:50%;bottom:.75rem;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;font:inherit;font-size:.95rem;line-height:1.4;color:var(--olive-deep);background:#f8f2e4e6;border:1px solid var(--gold);border-radius:2rem;padding:.25rem .9rem .5rem;white-space:nowrap;cursor:pointer}
+#scrollHint i{width:.6rem;height:.6rem;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);animation:nudge 1.3s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 5px}}
+</style>
+<button id="scrollHint" type="button" hidden><span data-t="scroll"></span><i aria-hidden="true"></i></button>
 <button class="btn" id="music" type="button" aria-pressed="false" hidden></button>
 
 <script>
@@ -226,7 +232,8 @@ const TEXT = {
   en: {
     toggle: 'اردو', title: 'Engagement Invitation', tap: 'Tap to open', to: 'To,',
     blessing: 'By the grace and blessings of Allah', and: '&',
-    invite: 'request the pleasure of your company and your duas at their engagement',
+    invite: 'We request the pleasure of your company and your duas on the blessed occasion of their engagement',
+    scroll: 'Scroll down',
     scratch: 'Scratch to reveal', show: 'Show the date', counting: 'Counting down',
     d: 'days', h: 'hours', m: 'minutes', s: 'seconds', begun: 'The celebration has begun.',
     calendar: 'Add to calendar', venueTitle: 'The venue', map: 'Open in Google Maps', duas: 'Duas for the couple',
@@ -241,7 +248,8 @@ const TEXT = {
   ur: {
     toggle: 'English', title: 'دعوت نامہ منگنی', tap: 'کھولنے کے لیے چھوئیں', to: 'بخدمت',
     blessing: 'اللہ تعالیٰ کے فضل و کرم سے', and: 'اور',
-    invite: 'کی منگنی کی مبارک تقریب میں آپ کو شرکت اور دعاؤں کی دعوت دی جاتی ہے',
+    invite: 'ہم آپ سے ان کی منگنی کی مبارک تقریب میں شرکت اور دعاؤں کی گزارش کرتے ہیں',
+    scroll: 'نیچے دیکھیں',
     scratch: 'تاریخ کے لیے کھرچیں', show: 'تاریخ دکھائیں', counting: 'باقی وقت',
     d: 'دن', h: 'گھنٹے', m: 'منٹ', s: 'سیکنڈ', begun: 'تقریب کا آغاز ہو چکا ہے۔',
     calendar: 'کیلنڈر میں محفوظ کریں', venueTitle: 'مقامِ تقریب', map: 'گوگل میپس میں کھولیں', duas: 'دعائیں',
@@ -484,6 +492,21 @@ function setupMusic() {
   return play;
 }
 
+// The first screen fills the phone, so guests need a cue that more follows.
+function showScrollHint() {
+  const hint = $('scrollHint');
+  const scrolled = () => window.scrollY > 40;
+  if (scrolled()) return;
+  hint.hidden = false;
+  const dismiss = () => {
+    if (!scrolled()) return;
+    hint.hidden = true;
+    window.removeEventListener('scroll', dismiss);
+  };
+  window.addEventListener('scroll', dismiss, { passive: true });
+  hint.addEventListener('click', () => window.scrollBy({ top: window.innerHeight * .85, behavior: calm ? 'auto' : 'smooth' }));
+}
+
 function setupCover(onOpen) {
   const cover = $('cover');
   cover.addEventListener('click', () => {
@@ -492,7 +515,7 @@ function setupCover(onOpen) {
     cover.disabled = true;
     document.body.classList.remove('locked');
     $('content').inert = false;
-    setTimeout(() => cover.remove(), calm ? 0 : 1700);
+    setTimeout(() => { cover.remove(); showScrollHint(); }, calm ? 0 : 1700);
   }, { once: true });
 }
 
